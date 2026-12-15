@@ -1,10 +1,31 @@
 # Are You a Fraud? — Credit-card fraud classification
 
-[![Python checks](https://github.com/ZekeH43/Project-2/actions/workflows/python-checks.yml/badge.svg)](https://github.com/ZekeH43/Project-2/actions/workflows/python-checks.yml)
+[![Python checks](https://github.com/ZekeH43/Fraud-Detection/actions/workflows/python-checks.yml/badge.svg)](https://github.com/ZekeH43/Fraud-Detection/actions/workflows/python-checks.yml)
 
 A Python machine-learning project comparing **K-Nearest Neighbors, Gradient Boosting, and XGBoost** on transaction data. A majority-class baseline shows why high accuracy alone can be misleading when fraud is uncommon.
 
 The project includes a runnable experiment, a guided notebook, input validation, regression tests, and a saved result snapshot. It demonstrates data preparation, scikit-learn pipelines, classification metrics, and reproducible experiments. It is an educational analysis, not a deployed fraud-prevention service.
+
+## Results
+
+The [saved JSON](reports/metrics.json) was generated with seed **42**, a stratified 10,000-row sample, and a 25% holdout. The holdout contains **218 fraud** and **2,282 non-fraud** transactions. Precision, recall, and F1 below refer to **fraud (class 1)**; values are rounded to four decimals.
+
+| Model | Accuracy | Fraud precision | Fraud recall | Fraud F1 | Average precision |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Majority baseline | 0.9128 | 0.0000 | 0.0000 | 0.0000 | 0.0872 |
+| K-Nearest Neighbors | 0.9912 | 0.9623 | 0.9358 | 0.9488 | 0.9558 |
+| Gradient Boosting | 0.9976 | 0.9775 | 0.9954 | 0.9864 | 0.9995 |
+| XGBoost | 0.9972 | 0.9907 | 0.9771 | 0.9838 | 0.9983 |
+
+The baseline gets **91.28% accuracy while catching no fraud**. On this particular split, Gradient Boosting misses fewer fraud cases, while XGBoost produces fewer false alarms. These are descriptive results from one dataset and one split; they do not establish which model would work best in a live system. The snapshot also includes balanced accuracy, ROC AUC, full classification reports, and confusion matrices.
+
+Recreate the snapshot with:
+
+```bash
+python -m fraud_detection --output reports/metrics.json
+```
+
+The JSON records the dataset's SHA-256 hash, sample settings, class counts, and numerical-library versions. Direct dependencies are pinned; transitive dependencies can differ by environment. Small numerical differences may occur across library/platform versions.
 
 ## Run the experiment
 
@@ -13,8 +34,8 @@ Prerequisites: **Python 3.11 or 3.12** and Git. The dataset is already included;
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/ZekeH43/Project-2.git
-cd Project-2
+git clone https://github.com/ZekeH43/Fraud-Detection.git
+cd Fraud-Detection
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m fraud_detection
@@ -27,8 +48,8 @@ Using the virtual environment's Python directly avoids changing PowerShell's act
 With Python 3.12 and its `venv` support installed:
 
 ```bash
-git clone https://github.com/ZekeH43/Project-2.git
-cd Project-2
+git clone https://github.com/ZekeH43/Fraud-Detection.git
+cd Fraud-Detection
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -70,27 +91,6 @@ To execute it without opening a browser:
 python -m jupyter nbconvert --to notebook --execute Final_module.ipynb --output executed.ipynb --output-dir artifacts --ExecutePreprocessor.timeout=300
 ```
 
-## Results from the default experiment
-
-The [saved JSON](reports/metrics.json) was generated with seed **42**, a stratified 10,000-row sample, and a 25% holdout. The holdout contains **218 fraud** and **2,282 non-fraud** transactions. Precision, recall, and F1 below refer to **fraud (class 1)**; values are rounded to four decimals.
-
-| Model | Accuracy | Fraud precision | Fraud recall | Fraud F1 | Average precision |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Majority baseline | 0.9128 | 0.0000 | 0.0000 | 0.0000 | 0.0872 |
-| K-Nearest Neighbors | 0.9912 | 0.9623 | 0.9358 | 0.9488 | 0.9558 |
-| Gradient Boosting | 0.9976 | 0.9775 | 0.9954 | 0.9864 | 0.9995 |
-| XGBoost | 0.9972 | 0.9907 | 0.9771 | 0.9838 | 0.9983 |
-
-The baseline gets **91.28% accuracy while catching no fraud**. On this particular split, Gradient Boosting misses fewer fraud cases, while XGBoost produces fewer false alarms. These are descriptive results from one dataset and one split; they do not establish which model would work best in a live system. The snapshot also includes balanced accuracy, ROC AUC, full classification reports, and confusion matrices.
-
-Recreate the snapshot with:
-
-```bash
-python -m fraud_detection --output reports/metrics.json
-```
-
-The JSON records the dataset's SHA-256 hash, sample settings, class counts, and numerical-library versions. Direct dependencies are pinned; transitive dependencies can differ by environment. Small numerical differences may occur across library/platform versions.
-
 ## How the code works
 
 | File | Purpose |
@@ -100,7 +100,7 @@ The JSON records the dataset's SHA-256 hash, sample settings, class counts, and 
 | `fraud_detection/__main__.py` | Parse command-line options, print results, and save the experiment record. |
 | `Final_module.ipynb` | Walk through the analysis with plots and explanations. |
 | `tests/` | Test input failures, split isolation, model fitting, metric calculations, and the CLI. |
-| `docs/WALKTHROUGH.md` | Explain the design and provide interview practice prompts. |
+| `docs/WALKTHROUGH.md` | Explain the design choices and open questions. |
 | `docs/DATA.md` | Describe fields, file provenance, and historical assets. |
 | `reports/metrics.json` | Preserve the measured result snapshot. |
 
@@ -125,7 +125,7 @@ GitHub Actions runs the tests, code checks, and a full notebook execution on Pyt
 - Repeated model or threshold selection using this holdout would bias its scores. Future tuning should use training-only cross-validation and a fresh final test set.
 - Tree feature importance reflects the fitted model and can favor continuous features; it does not show causation. No production deployment or calibrated risk scores are provided.
 
-The original presentation files and smaller data exports remain as historical project assets. Their old screenshots and conclusions are not the current result snapshot. Git history preserves the original notebook and README.
+The original presentation files (in `docs/presentation/`) and smaller data exports remain as historical project assets. Their old screenshots and conclusions are not the current result snapshot. Git history preserves the original notebook and README.
 
 ## Learning references
 
