@@ -14,7 +14,7 @@ The [saved JSON](reports/metrics.json) was generated with seed **42**, a stratif
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Majority baseline | 0.9128 | 0.0000 | 0.0000 | 0.0000 | 0.0872 |
 | K-Nearest Neighbors | 0.9912 | 0.9623 | 0.9358 | 0.9488 | 0.9558 |
-| Gradient Boosting | 0.9976 | 0.9775 | 0.9954 | 0.9864 | 0.9995 |
+| Gradient Boosting | 0.9980 | 0.9819 | 0.9954 | 0.9886 | 0.9997 |
 | XGBoost | 0.9972 | 0.9907 | 0.9771 | 0.9838 | 0.9983 |
 
 The baseline gets **91.28% accuracy while catching no fraud**. On this particular split, Gradient Boosting misses fewer fraud cases, while XGBoost produces fewer false alarms. These are descriptive results from one dataset and one split; they do not establish which model would work best in a live system. The snapshot also includes balanced accuracy, ROC AUC, full classification reports, and confusion matrices.
@@ -29,7 +29,7 @@ The JSON records the dataset's SHA-256 hash, sample settings, class counts, and 
 
 ## Run the experiment
 
-Prerequisites: **Python 3.11 or 3.12** and Git. The dataset is already included; no API keys or GPU are required. Run these commands from a terminal.
+Prerequisites: **Python 3.11, 3.12 or 3.13** and Git. The dataset is already included; no API keys or GPU are required. Run these commands from a terminal.
 
 ### Windows PowerShell
 
@@ -113,7 +113,7 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-GitHub Actions runs the tests, code checks, and a full notebook execution on Python **3.11 and 3.12**. Regression tests use synthetic fixtures to check behavior, not to claim model performance. The notebook and saved report use the committed transaction CSV.
+GitHub Actions runs the tests, code checks, and a full notebook execution on Python **3.11, 3.12 and 3.13**. Regression tests use synthetic fixtures to check behavior, not to claim model performance. The notebook and saved report use the committed transaction CSV.
 
 ## Corrections and limitations
 
