@@ -36,9 +36,9 @@ Precision and recall use the model's default class decision. Average precision a
 
 These are fixed comparisons, not tuned models. The saved holdout scores do not estimate uncertainty across seeds or prove performance on another data source.
 
-## Interview practice
+## Design questions
 
-Use the code and your own words to answer these questions:
+Questions this project is built to answer:
 
 1. What happens to fraud recall if every prediction is “not fraud”?
 2. Why should the scaler learn its mean and standard deviation from training rows only?
@@ -47,13 +47,11 @@ Use the code and your own words to answer these questions:
 5. Why do we keep a dataset hash and random seed in the result file?
 6. Which findings can you defend from this experiment, and which need more evidence?
 
-Describe this as an educational project you can run, inspect, and explain. Credit the original project work and distinguish the later cleanup, corrected evaluation, and automated tests from the historical presentation results. Avoid claiming deployment or business impact that has not been measured.
 
-## Small extensions to implement yourself
+## Possible extensions
 
 1. Add a logistic-regression pipeline with scaling and compare it using the same split.
 2. Use stratified cross-validation **within the training data** to choose KNN's neighbor count. Reserve a fresh final test set if you use the existing holdout while developing the change.
 3. Explore fraud decision thresholds on validation data and graph the precision/recall tradeoff. Do not tune the threshold on the final test set.
 4. Verify and document the dataset's original source and license. If customer IDs or timestamps become available, design grouped or chronological validation.
 
-Run the tests after each change and explain what behavior your new test protects.

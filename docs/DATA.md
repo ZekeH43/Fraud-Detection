@@ -39,7 +39,7 @@ Rejecting identical rows prevents exact copies from appearing across the random 
 
 - `Resources/credit_card_data_2.csv`: the original smaller 499-row file, with 458 non-fraud and 41 fraud rows. It has a UTF-8 byte-order mark, which the loader supports. Its smaller sample gives less stable evaluation results.
 - `Resources/credit_card_data_2.xlsx`: the historical spreadsheet export; not needed by the code.
-- `FinalPP.pptx`, `Presentation.pptx`, and `Presentation (2).pptx`: original presentation versions. Their metrics and conclusions predate the corrections.
-- `heatmap.png`: an original plot file. The current notebook generates its own training-data plots.
+- `presentation/FinalPP.pptx`, `presentation/Presentation.pptx`, and `presentation/Presentation (2).pptx`: original presentation versions. Their metrics and conclusions predate the corrections.
+- `presentation/heatmap.png`: an original plot file. The current notebook generates its own training-data plots.
 
 Notebook checkpoints and the empty `data_collection.py` placeholder were removed. The checkpoint CSV was byte-for-byte identical to the main CSV. This removes a duplicate from the current checkout; it does not shrink the existing Git history.
